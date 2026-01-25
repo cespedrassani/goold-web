@@ -8,6 +8,7 @@ import { Logo } from "@/components/images/Logo";
 import { Button, Input } from "@/components/ui";
 import { useLogin } from "../services";
 import { loginSchema, type LoginFormData } from "../schemas";
+import { getDefaultRoute } from "@/lib/permissions";
 
 export function LoginAdminForm() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export function LoginAdminForm() {
     mode: "onChange",
   });
 
-  async function onSubmit(data: LoginFormData) {
+  const onSubmit = async (data: LoginFormData) => {
     try {
       const response = await login.mutateAsync({
         email: data.email,
@@ -34,13 +35,14 @@ export function LoginAdminForm() {
         return;
       }
 
-      router.push("/admin/agendamentos");
+      const defaultRoute = getDefaultRoute(response.data.user);
+      router.push(defaultRoute);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "E-mail ou senha inválidos";
       toast.error(message);
     }
-  }
+  };
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4">

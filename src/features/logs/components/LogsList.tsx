@@ -18,15 +18,6 @@ const descriptions: Record<UserRole, string> = {
   client: "Visualize o histórico de atividades da sua conta",
 };
 
-const moduleLabels: Record<string, string> = {
-  appointment: "Agendamento",
-  profile: "Minha Conta",
-  client: "Cliente",
-  room: "Sala",
-  admin: "Admin",
-  auth: "Autenticação",
-};
-
 const activityTypeLabels: Record<string, string> = {
   user_login: "Login",
   user_logout: "Logout",
@@ -73,8 +64,7 @@ export function LogsList({ role }: LogsListProps) {
   };
 
   const getModuleIcon = (module: string) => {
-    const moduleLabel = moduleLabels[module] || module;
-    if (moduleLabel === "Agendamento") {
+    if (module === "appointment") {
       return <CalendarIcon size={16} className="text-gray-600" />;
     }
     return <UserIcon size={16} className="text-gray-600" />;
@@ -107,7 +97,7 @@ export function LogsList({ role }: LogsListProps) {
       render: (log: Log) => (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 font-medium rounded-full text-[10px] border border-border bg-background">
           {getModuleIcon(log.module)}
-          {moduleLabels[log.module] || log.module}
+          {log.module}
         </span>
       ),
     },

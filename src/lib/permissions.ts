@@ -8,7 +8,7 @@ interface NavRoute {
 const clientRoutes: NavRoute[] = [
   { href: "/agendamentos", permission: "appointments" },
   { href: "/logs", permission: "logs" },
-  { href: "/minha-conta" }, // always available
+  { href: "/minha-conta" },
 ];
 
 const adminRoutes: NavRoute[] = [

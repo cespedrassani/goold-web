@@ -58,7 +58,7 @@ export function RegisterForm() {
     }
   }
 
-  async function onSubmit(data: RegisterFormData) {
+  const onSubmit = async (data: RegisterFormData) => {
     try {
       await registerMutation.mutateAsync({
         firstName: data.firstName,
@@ -86,7 +86,7 @@ export function RegisterForm() {
           : "Erro ao criar conta. Tente novamente.";
       toast.error(message);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">

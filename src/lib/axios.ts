@@ -94,7 +94,7 @@ api.interceptors.response.use(
       return Promise.reject(new Error("Erro de conexão. Verifique sua internet."));
     }
 
-    if (originalRequest.url?.includes('/auth/refresh')) {
+    if (originalRequest.url?.includes('/auth/')) {
       return Promise.reject(new Error(getErrorMessage(error)));
     }
 

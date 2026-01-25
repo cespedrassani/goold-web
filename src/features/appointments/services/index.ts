@@ -87,7 +87,14 @@ export function useCreateAppointment() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: appointmentKeys.lists() });
+      queryClient.invalidateQueries({ 
+        queryKey: appointmentKeys.lists(),
+        refetchType: 'all' 
+      });
+      queryClient.invalidateQueries({ 
+        queryKey: appointmentKeys.all,
+        refetchType: 'all' 
+      });
     },
   });
 }

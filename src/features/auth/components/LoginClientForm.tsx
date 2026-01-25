@@ -28,7 +28,7 @@ export function LoginClientForm() {
   const email = useWatch({ control, name: "email" });
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "");
 
-  async function onSubmit(data: LoginFormData) {
+  const onSubmit = async (data: LoginFormData) => {
     try {
       const response = await login.mutateAsync({
         email: data.email,
@@ -42,7 +42,7 @@ export function LoginClientForm() {
         error instanceof Error ? error.message : "E-mail ou senha inválidos";
       toast.error(message);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -87,7 +87,9 @@ export function LoginClientForm() {
             </Button>
 
             <div className="flex flex-col sm:flex-row gap-1 sm:gap-0 sm:justify-between text-center sm:text-left">
-              <p className="text-sm sm:text-base/5">Ainda não tem um cadastro?</p>
+              <p className="text-sm sm:text-base/5">
+                Ainda não tem um cadastro?
+              </p>
               <Link
                 href="/cadastro"
                 className="font-bold text-sm sm:text-base/5 underline hover:no-underline"

@@ -39,7 +39,7 @@ const clienteNavItems: NavItem[] = [
     permission: "appointments",
   },
   { label: "Logs", href: "/logs", icon: LogsIcon, permission: "logs" },
-  { label: "Minha Conta", href: "/minha-conta", icon: UserIcon }, // always visible
+  { label: "Minha Conta", href: "/minha-conta", icon: UserIcon },
 ];
 
 const adminNavItems: NavItem[] = [

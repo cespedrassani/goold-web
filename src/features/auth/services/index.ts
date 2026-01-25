@@ -68,6 +68,7 @@ export function useLogin() {
       setTokens(accessToken, refreshToken);
       queryClient.setQueryData(authKeys.me(), { success: true, data: user });
     },
+    onError: (error) => console.log(error)
   });
 }
 
