@@ -25,7 +25,7 @@ export function getDefaultRoute(user: User): string {
   const permissions = user.permissions || [];
 
   for (const route of clientRoutes) {
-    if (!route.permission || permissions.includes(route.permission)) {
+    if (route.permission && permissions.includes(route.permission)) {
       return route.href;
     }
   }

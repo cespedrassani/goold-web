@@ -22,6 +22,7 @@ import type {
   AppointmentStatus,
   SortOrder,
 } from "@/types";
+import { useMe } from "@/features/auth";
 
 interface AppointmentsListProps {
   role: UserRole;
@@ -50,6 +51,7 @@ const statusVariants: Record<
 };
 
 export function AppointmentsList({ role }: AppointmentsListProps) {
+  const { data: user } = useMe();
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [dateFilter, setDateFilter] = useState("");
@@ -58,7 +60,7 @@ export function AppointmentsList({ role }: AppointmentsListProps) {
   const [sortBy, setSortBy] = useState<string>("date");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [confirmAction, setConfirmAction] = useState<{
-    type: "confirm" | "cancel";
+    type: "confirm" | "cancel" | "completed";
     appointment: Appointment;
   } | null>(null);
   const debouncedSearch = useDebounce(search, 300);
@@ -91,11 +93,17 @@ export function AppointmentsList({ role }: AppointmentsListProps) {
     if (!confirmAction) return;
 
     const newStatus =
-      confirmAction.type === "confirm" ? "confirmed" : "cancelled";
+      confirmAction.type === "confirm"
+        ? "confirmed"
+        : confirmAction.type === "completed"
+          ? "completed"
+          : "cancelled";
     const successMessage =
       confirmAction.type === "confirm"
         ? "Agendamento confirmado com sucesso!"
-        : "Agendamento cancelado com sucesso!";
+        : confirmAction.type === "completed"
+          ? "Agendamento concluído com sucesso!"
+          : "Agendamento cancelado com sucesso!";
 
     updateStatus.mutate(
       { id: confirmAction.appointment.id, status: newStatus },
@@ -189,25 +197,42 @@ export function AppointmentsList({ role }: AppointmentsListProps) {
               >
                 <XIcon size={16} />
               </button>
-              <button
-                onClick={() =>
-                  setConfirmAction({ type: "confirm", appointment })
-                }
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-800 transition-colors"
-                title="Confirmar"
-              >
-                <CheckIcon size={16} />
-              </button>
+              {user?.role === "admin" && (
+                <button
+                  onClick={() =>
+                    setConfirmAction({ type: "confirm", appointment })
+                  }
+                  className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-800 transition-colors"
+                  title="Confirmar"
+                >
+                  <CheckIcon size={16} />
+                </button>
+              )}
             </>
           )}
           {appointment.status === "confirmed" && (
-            <button
-              onClick={() => setConfirmAction({ type: "cancel", appointment })}
-              className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-800 transition-colors"
-              title="Cancelar"
-            >
-              <XIcon size={16} />
-            </button>
+            <>
+              <button
+                onClick={() =>
+                  setConfirmAction({ type: "cancel", appointment })
+                }
+                className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-800 transition-colors"
+                title="Cancelar"
+              >
+                <XIcon size={16} />
+              </button>
+              {user?.role === "admin" && (
+                <button
+                  onClick={() =>
+                    setConfirmAction({ type: "completed", appointment })
+                  }
+                  className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-black text-black bg-transparent hover:bg-black/5 transition-colors"
+                  title="Concluir"
+                >
+                  <CheckIcon size={16} />
+                </button>
+              )}
+            </>
           )}
         </div>
       ),
@@ -310,12 +335,16 @@ export function AppointmentsList({ role }: AppointmentsListProps) {
         title={
           confirmAction?.type === "confirm"
             ? "Confirmar agendamento"
-            : "Cancelar agendamento"
+            : confirmAction?.type === "completed"
+              ? "Concluir agendamento"
+              : "Cancelar agendamento"
         }
         message={
           confirmAction?.type === "confirm"
             ? `Deseja confirmar o agendamento?`
-            : `Deseja cancelar o agendamento?`
+            : confirmAction?.type === "completed"
+              ? `Deseja marcar o agendamento como concluído?`
+              : `Deseja cancelar o agendamento?`
         }
         cancelText="Voltar"
         variant={confirmAction?.type === "cancel" ? "danger" : "default"}

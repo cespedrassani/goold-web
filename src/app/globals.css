@@ -17,6 +17,11 @@ body {
   color: var(--color-foreground);
 }
 
+/* Hide TanStack Query DevTools button */
+.tsqd-parent-container {
+  display: none !important;
+}
+
 /* Date input placeholder */
 input[type="date"].date-placeholder:not(:focus):invalid {
   color: transparent;
